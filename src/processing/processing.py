@@ -13,7 +13,7 @@ def filter_by_state(
 
 def sort_by_date(
     operations: list[dict[str, Any]],
-    reverse: bool = False,
+    reverse: bool = True,
 ) -> list[dict[str, Any]]:
     """Сортирует список операций по дате.
 
