@@ -1,3 +1,5 @@
+"""Модуль processing: фильтрация и сортировка операций."""
+
 from typing import Any
 
 
@@ -7,9 +9,12 @@ def filter_by_state(
 ) -> list[dict[str, Any]]:
     """Фильтрует список операций по статусу.
 
-    По умолчанию оставляет только операции со статусом 'EXECUTED'.
+    :param operations: Список словарей с данными об операциях.
+    :param state: Статус для фильтрации (по умолчанию — 'EXECUTED').
+    :return: Отфильтрованный список операций.
     """
     return [operation for operation in operations if operation.get("state") == state]
+
 
 def sort_by_date(
     operations: list[dict[str, Any]],
@@ -17,7 +22,7 @@ def sort_by_date(
 ) -> list[dict[str, Any]]:
     """Сортирует список операций по дате.
 
-    По умолчанию — от старых к новым (reverse=False).
-    При reverse=True — от новых к старым.
+    По умолчанию — от новых к старым (reverse=True).
+    При reverse=False — от старых к новым.
     """
     return sorted(operations, key=lambda operation: operation["date"], reverse=reverse)
